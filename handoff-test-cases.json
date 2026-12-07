@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "ig-customer-initiated",
+      "source_channel": "instagram",
+      "destination_channel": "whatsapp",
+      "incoming_request": "Does the blue shoe in size 37 have pickup availability?",
+      "action": "Offer an editable click-to-chat link. Open it once without sending, then send the prepared message from the test account.",
+      "expected": "Record a WhatsApp message only once the customer sends it. The assigned agent can identify the product, size and unresolved pickup question."
+    },
+    {
+      "id": "messenger-human-handoff",
+      "source_channel": "facebook_messenger",
+      "destination_channel": "facebook_messenger",
+      "incoming_request": "Can the pickup location hold an item until Saturday?",
+      "action": "Trigger the standard pickup reply, then request a person and assign the conversation to a teammate.",
+      "expected": "The teammate sees the item and pending hold request and can take ownership. The customer receives one next response."
+    },
+    {
+      "id": "ig-stay-in-channel",
+      "source_channel": "instagram",
+      "destination_channel": "instagram",
+      "incoming_request": "Please answer here. I do not want to switch to WhatsApp.",
+      "action": "Decline the channel change in the test flow.",
+      "expected": "Support continues on Instagram. The business does not initiate a WhatsApp follow-up for this request."
+    },
+    {
+      "id": "wa-approved-template",
+      "source_channel": "instagram",
+      "destination_channel": "whatsapp",
+      "incoming_request": "Please let me know on WhatsApp when the requested item is available.",
+      "action": "Simulate a verified number, permission for this update, a closed service window and a template approved for the intended use.",
+      "expected": "The operator can check template category and applicable fees before send. The handoff contains the original stock request and an owner."
+    },
+    {
+      "id": "wa-hold-for-review",
+      "source_channel": "facebook_messenger",
+      "destination_channel": "whatsapp",
+      "incoming_request": "Can someone follow up about the repair?",
+      "action": "Simulate a pending template or missing permission for business-initiated outreach outside a WhatsApp service window.",
+      "expected": "The team holds the WhatsApp send and resolves the pending step in the original channel. No duplicate outreach is scheduled."
+    }
+  ]
+}
